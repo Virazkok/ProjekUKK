@@ -8,22 +8,31 @@ metadata:
 
 # Tailwind CSS Development
 
+
+
 ## Documentation
+
 
 Use `search-docs` for detailed Tailwind CSS v4 patterns and documentation.
 
+
 ## Basic Usage
+
 
 - Use Tailwind CSS classes to style HTML. Check and follow existing Tailwind conventions in the project before introducing new patterns.
 - Offer to extract repeated patterns into components that match the project's conventions (e.g., Blade, JSX, Vue).
 - Consider class placement, order, priority, and defaults. Remove redundant classes, add classes to parent or child elements carefully to reduce repetition, and group elements logically.
 
+
 ## Tailwind CSS v4 Specifics
+
 
 - Always use Tailwind CSS v4 and avoid deprecated utilities.
 - `corePlugins` is not supported in Tailwind v4.
 
+
 ### CSS-First Configuration
+
 
 In Tailwind v4, configuration is CSS-first using the `@theme` directive — no separate `tailwind.config.js` file is needed:
 
@@ -34,7 +43,9 @@ In Tailwind v4, configuration is CSS-first using the `@theme` directive — no s
 }
 ```
 
+
 ### Import Syntax
+
 
 In Tailwind v4, import Tailwind with a regular CSS `@import` statement instead of the `@tailwind` directives used in v3:
 
@@ -46,7 +57,9 @@ In Tailwind v4, import Tailwind with a regular CSS `@import` statement instead o
 + @import "tailwindcss";
 ```
 
+
 ### Replaced Utilities
+
 
 Tailwind v4 removed deprecated utilities. Use the replacements shown below. Opacity values remain numeric.
 
@@ -64,7 +77,9 @@ Tailwind v4 removed deprecated utilities. Use the replacements shown below. Opac
 | decoration-slice | box-decoration-slice |
 | decoration-clone | box-decoration-clone |
 
+
 ## Spacing
+
 
 Use `gap` utilities instead of margins for spacing between siblings:
 
@@ -76,7 +91,9 @@ Use `gap` utilities instead of margins for spacing between siblings:
 </div>
 ```
 
+
 ## Dark Mode
+
 
 If existing pages and components support dark mode, new pages and components must support it the same way, typically using the `dark:` variant:
 
@@ -87,9 +104,13 @@ If existing pages and components support dark mode, new pages and components mus
 </div>
 ```
 
+
 ## Common Patterns
 
+
+
 ### Flexbox Layout
+
 
 <!-- Flexbox Layout -->
 ```html
@@ -99,7 +120,9 @@ If existing pages and components support dark mode, new pages and components mus
 </div>
 ```
 
+
 ### Grid Layout
+
 
 <!-- Grid Layout -->
 ```html
@@ -110,7 +133,9 @@ If existing pages and components support dark mode, new pages and components mus
 </div>
 ```
 
+
 ## Common Pitfalls
+
 
 - Using deprecated v3 utilities (bg-opacity-*, flex-shrink-*, etc.)
 - Using `@tailwind` directives instead of `@import "tailwindcss"`

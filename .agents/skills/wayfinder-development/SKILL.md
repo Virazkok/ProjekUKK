@@ -8,13 +8,20 @@ metadata:
 
 # Wayfinder Development
 
+
+
 ## Documentation
+
 
 Use `search-docs` for detailed Wayfinder patterns and documentation.
 
+
 ## Quick Reference
 
+
+
 ### Generate Routes
+
 
 Run after route changes if Vite plugin isn't installed:
 ```bash
@@ -27,6 +34,7 @@ php artisan wayfinder:generate --with-form --no-interaction
 
 ### Import Patterns
 
+
 <!-- Controller Action Imports -->
 ```typescript
 // Named imports for tree-shaking (preferred)...
@@ -36,7 +44,11 @@ import { show, store, update } from '@/actions/App/Http/Controllers/PostControll
 import { show as postShow } from '@/routes/post'
 ```
 
+
+
+
 ### Common Methods
+
 
 <!-- Wayfinder Methods -->
 ```typescript
@@ -59,7 +71,11 @@ store.form() // { action: "/posts", method: "post" }
 show(1, { query: { page: 1 } }) // "/posts/1?page=1"
 ```
 
+
+
+
 ## Wayfinder + Inertia
+
 
 Use Wayfinder with the `<Form>` component:
 <!-- Wayfinder Form (React) -->
@@ -67,13 +83,19 @@ Use Wayfinder with the `<Form>` component:
 <Form {...store.form()}><input name="title" /></Form>
 ```
 
+
+
+
 ## Verification
+
 
 1. Run `php artisan wayfinder:generate` to regenerate routes if Vite plugin isn't installed
 2. Check TypeScript imports resolve correctly
 3. Verify route URLs match expected paths
 
+
 ## Common Pitfalls
+
 
 - Using default imports instead of named imports (breaks tree-shaking)
 - Forgetting to regenerate after route changes

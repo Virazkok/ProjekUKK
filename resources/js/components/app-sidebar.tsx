@@ -13,13 +13,18 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
+import { dashboard, pengaduan } from '@/routes';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
         href: dashboard(),
+        icon: LayoutGrid,
+    },
+    {
+        title: 'Pengaduan',
+        href: pengaduan(),
         icon: LayoutGrid,
     },
 ];
@@ -47,7 +52,9 @@ export function AppSidebar() {
                             <Link href={dashboard()} prefetch>
                                 <AppLogo />
                             </Link>
+                             
                         </SidebarMenuButton>
+                        <Link href={pengaduan()} prefetch></Link>
                     </SidebarMenuItem>
                 </SidebarMenu>
             </SidebarHeader>
