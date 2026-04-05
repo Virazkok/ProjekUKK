@@ -18,7 +18,7 @@ class Pengaduan extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class, 'id_user');
+        return $this->belongsTo(users::class, 'id_user');
     }
 
     public function kategori()

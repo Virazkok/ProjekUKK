@@ -33,6 +33,6 @@ class Feedback extends Model
 
     public function admin()
     {
-        return $this->belongsTo(User::class, 'dibuat_oleh');
+        return $this->belongsTo(users::class, 'dibuat_oleh');
     }
 }
