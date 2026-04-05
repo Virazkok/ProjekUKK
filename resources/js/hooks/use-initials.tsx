@@ -1,14 +1,14 @@
-import { useCallback } from 'react';
+export default function useInitials() {
+    return (fullName?: string): string => {
+        if (!fullName) {
+            return '??';
+        }
 
-export type GetInitialsFn = (fullName: string) => string;
-
-export default function useInitials(nama?: string) {
-    if (!nama) return '??';
-
-    return nama
-        .trim()
-        .split(' ')
-        .map(word => word[0])
-        .join('')
-        .toUpperCase();
+        return fullName
+            .trim()
+            .split(' ')
+            .map((word) => word[0])
+            .join('')
+            .toUpperCase();
+    };
 }

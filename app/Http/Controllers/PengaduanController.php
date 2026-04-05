@@ -8,7 +8,7 @@ use App\Models\HistoriPengaduan;
 use App\Models\users;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
-use Illuminate\Support\Facades\Auth;    
+use Illuminate\Support\Facades\Auth;
 
 class PengaduanController extends Controller
 {

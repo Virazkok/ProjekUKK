@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Kategori;
 use Illuminate\Database\Seeder;
 
 class KategoriSeeder extends Seeder
@@ -12,19 +12,19 @@ class KategoriSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Kategori::create([
+        Kategori::create([
             'nama_kategori' => 'Kebersihan',
-            'deskripsi' => 'Masalah terkait kebersihan lingkungan'
+            'deskripsi' => 'Masalah terkait kebersihan lingkungan',
         ]);
 
-        \App\Models\Kategori::create([
+        Kategori::create([
             'nama_kategori' => 'Keamanan',
-            'deskripsi' => 'Masalah terkait keamanan lingkungan'
+            'deskripsi' => 'Masalah terkait keamanan lingkungan',
         ]);
 
-        \App\Models\Kategori::create([
+        Kategori::create([
             'nama_kategori' => 'Fasilitas Umum',
-            'deskripsi' => 'Masalah terkait fasilitas umum seperti jalan, lampu jalan, dll'
+            'deskripsi' => 'Masalah terkait fasilitas umum seperti jalan, lampu jalan, dll',
         ]);
     }
 }

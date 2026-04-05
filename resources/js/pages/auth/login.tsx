@@ -1,7 +1,6 @@
 import { Head, useForm } from '@inertiajs/react';
 
 export default function Login() {
-
     const { data, setData, post, processing, errors } = useForm({
         email: '',
         password: '',
@@ -17,16 +16,18 @@ export default function Login() {
         <>
             <Head title="Login" />
 
-            <form onSubmit={submit} className="space-y-4 max-w-md">
+            <form onSubmit={submit} className="max-w-md space-y-4">
                 <div>
                     <label>Email</label>
                     <input
                         type="email"
                         value={data.email}
-                        onChange={e => setData('email', e.target.value)}
-                        className="border p-2 w-full"
+                        onChange={(e) => setData('email', e.target.value)}
+                        className="w-full border p-2"
                     />
-                    {errors.email && <div className="text-red-500">{errors.email}</div>}
+                    {errors.email && (
+                        <div className="text-red-500">{errors.email}</div>
+                    )}
                 </div>
 
                 <div>
@@ -34,10 +35,12 @@ export default function Login() {
                     <input
                         type="password"
                         value={data.password}
-                        onChange={e => setData('password', e.target.value)}
-                        className="border p-2 w-full"
+                        onChange={(e) => setData('password', e.target.value)}
+                        className="w-full border p-2"
                     />
-                    {errors.password && <div className="text-red-500">{errors.password}</div>}
+                    {errors.password && (
+                        <div className="text-red-500">{errors.password}</div>
+                    )}
                 </div>
 
                 <div>
@@ -45,7 +48,9 @@ export default function Login() {
                         <input
                             type="checkbox"
                             checked={data.remember}
-                            onChange={e => setData('remember', e.target.checked)}
+                            onChange={(e) =>
+                                setData('remember', e.target.checked)
+                            }
                         />
                         Remember me
                     </label>
@@ -54,11 +59,10 @@ export default function Login() {
                 <button
                     type="submit"
                     disabled={processing}
-                    className="bg-blue-500 text-white px-4 py-2"
+                    className="bg-blue-500 px-4 py-2 text-white"
                 >
                     {processing ? 'Loading...' : 'Login'}
                 </button>
-
             </form>
         </>
     );

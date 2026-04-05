@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Pengaduan;
 use Illuminate\Database\Seeder;
 
 class PengaduanSeeder extends Seeder
@@ -12,13 +12,13 @@ class PengaduanSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\Pengaduan::create([
+        Pengaduan::create([
             'id_user' => 1,
             'id_kategori' => 1,
             'judul' => 'Sampah menumpuk di jalan',
             'deskripsi' => 'Sampah menumpuk di jalan utama dan menyebabkan bau tidak sedap',
             'tanggal_pengaduan' => now(),
-            'status' => 'menunggu'
-        ]); 
+            'status' => 'menunggu',
+        ]);
     }
 }

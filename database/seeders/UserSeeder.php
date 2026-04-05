@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Users;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
@@ -19,7 +19,7 @@ class UserSeeder extends Seeder
             'email' => 'admin@gmail.com',
             'password' => Hash::make('12345678'),
             'role' => 'admin',
-            'kelas' => null
+            'kelas' => null,
         ]);
 
         // SISWA 1
@@ -28,7 +28,7 @@ class UserSeeder extends Seeder
             'email' => 'siswa1@gmail.com',
             'password' => Hash::make('12345678'),
             'role' => 'siswa',
-            'kelas' => 'XI RPL 1'
+            'kelas' => 'XI RPL 1',
         ]);
 
         // SISWA 2
@@ -37,7 +37,7 @@ class UserSeeder extends Seeder
             'email' => 'siswa2@gmail.com',
             'password' => Hash::make('12345678'),
             'role' => 'siswa',
-            'kelas' => 'XI RPL 2'
+            'kelas' => 'XI RPL 2',
         ]);
     }
 }

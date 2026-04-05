@@ -13,24 +13,31 @@ class AuthController extends Controller
         return Inertia::render('auth/login');
     }
 
-   public function login(Request $request)
-{
-    $credentials = $request->validate([
-        'email' => 'required|email',
-        'password' => 'required'
-    ]);
-
-    if (!Auth::attempt($credentials, $request->remember)) {
-        return back()->withErrors([
-            'email' => 'Email atau password salah'
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
         ]);
+
+        if (! Auth::attempt($credentials, $request->remember)) {
+            return back()->withErrors([
+                'email' => 'Email atau password salah',
+            ]);
+        }
+
+        $request->session()->regenerate();
+
+        $user = Auth::user();
+
+        if ($user->role === 'siswa') {
+            return redirect()->intended('/pengaduan/create');
+        }
+
+        return redirect()->intended('/dashboard');
+
     }
 
-    $request->session()->regenerate();
-
-    return redirect()->intended('/dashboard');
-    
-}
     public function logout(Request $request)
     {
         Auth::logout();

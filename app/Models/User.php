@@ -13,7 +13,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 
 #[Fillable(['nama', 'email', 'password', 'role', 'kelas'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
-class users extends Authenticatable
+class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, TwoFactorAuthenticatable;
@@ -28,6 +28,7 @@ class users extends Authenticatable
     public $incrementing = true;
 
     protected $keyType = 'int';
+
     protected function casts(): array
     {
         return [
