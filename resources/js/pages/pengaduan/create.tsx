@@ -28,13 +28,19 @@ export default function Create({
         id_kategori: string;
         judul: string;
         deskripsi: string;
+        nis: number;
+        lokasi: string;
         foto: File | null;
     }>({
         id_kategori: '',
         judul: '',
         deskripsi: '',
+        nis: 0,
+        lokasi: '',
         foto: null,
     });
+
+    const user = auth?.user;
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0] ?? null;
@@ -120,6 +126,22 @@ export default function Create({
                             value={data.judul}
                             onChange={(e) => setData('judul', e.target.value)}
                             error={errors.judul}
+                            required
+                        />
+                        <InputStandard
+                            label="NIS"
+                            placeholder="Contoh: 1234567890"
+                            value={user.nis}
+                            onChange={(e) => setData('nis', Number(e.target.value))}
+                            error={errors.nis}
+                            readOnly
+                        />
+                        <InputStandard
+                            label="Lokasi"
+                            placeholder="Contoh: Gedung A, Lantai 2"
+                            value={data.lokasi}
+                            onChange={(e) => setData('lokasi', e.target.value)}
+                            error={errors.lokasi}
                             required
                         />
 

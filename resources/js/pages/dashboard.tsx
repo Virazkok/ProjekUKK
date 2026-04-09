@@ -49,7 +49,7 @@ export default function Dashboard({ user, stats = {}, unfinished = [] }: any) {
                 {/* Welcome Header */}
                 <div className="mb-2">
                     <h1 className="text-2xl font-bold">
-                        Welcome, {user.nama}! 👋
+                        Welcome, {user.nama}! 
                     </h1>
                     {user.kelas && (
                         <p className="text-muted-foreground">
@@ -203,15 +203,15 @@ export default function Dashboard({ user, stats = {}, unfinished = [] }: any) {
 
                         {/* Status Overview */}
                         <div className="grid gap-4 sm:grid-cols-3">
-                            <StatCardProgress
+                            <StatCardIcon
+                                icon={Clock}
                                 label="Menunggu"
                                 value={currentStats.menunggu}
-                                progress={currentStats.menunggu}
                             />
-                            <StatCardProgress
+                            <StatCardIcon
+                                icon={AlertCircle}
                                 label="Diproses"
                                 value={currentStats.diproses}
-                                progress={currentStats.diproses}
                             />
                             <StatCardIcon
                                 icon={CheckCircle}

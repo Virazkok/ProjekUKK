@@ -117,6 +117,7 @@ export default function Show({ auth, data }: any) {
                                     <CardTitle className="text-lg leading-tight font-semibold">
                                         {data.judul}
                                     </CardTitle>
+                                    
                                     <CardDescription className="flex flex-wrap items-center gap-2 text-xs">
                                         <span className="flex items-center gap-1">
                                             <Calendar className="h-3 w-3" />
@@ -140,6 +141,15 @@ export default function Show({ auth, data }: any) {
                             </div>
                         </CardHeader>
                         <CardContent className="space-y-3">
+                            <CardTitle className="text-sm leading-tight font-semibold">
+                                <p className='text-xs text-muted-foreground'>Nama :</p> {data.user?.nama}
+                            </CardTitle>
+                            <CardTitle className="text-sm leading-tight font-semibold">
+                                <p className='text-xs text-muted-foreground'>NIS :</p> {data.nis}
+                            </CardTitle>
+                            <CardTitle className="text-sm leading-tight font-semibold">
+                                <p className='text-xs text-muted-foreground'>Lokasi:</p>{data.lokasi}
+                            </CardTitle>
                             <div>
                                 <Label className="text-xs text-muted-foreground">
                                     Deskripsi
@@ -306,22 +316,7 @@ export default function Show({ auth, data }: any) {
                                             </SelectContent>
                                         </Select>
                                     </div>
-                                    <div className="space-y-2">
-                                        <Label className="text-xs">
-                                            Keterangan
-                                        </Label>
-                                        <Textarea
-                                            placeholder="Tambahkan keterangan..."
-                                            value={statusData.keterangan}
-                                            onChange={(e) =>
-                                                setStatusData(
-                                                    'keterangan',
-                                                    e.target.value,
-                                                )
-                                            }
-                                            rows={2}
-                                        />
-                                    </div>
+                                   
                                     <Button
                                         type="submit"
                                         disabled={statusProcessing}
@@ -334,7 +329,7 @@ export default function Show({ auth, data }: any) {
                                 </form>
                             </CardContent>
                         </Card>
-
+                                            
                         <Card>
                             <CardHeader className="pb-3">
                                 <CardTitle className="text-base">
@@ -409,7 +404,82 @@ export default function Show({ auth, data }: any) {
                         </Card>
                     </div>
                 )}
+                {isSiswa && ( 
+                <Card>
+                            <CardHeader className="pb-3">
+                                <CardTitle className="text-base">
+                                    Riwayat Status
+                                </CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                                {data.histori && data.histori.length > 0 ? (
+                                    <div className="space-y-3">
+                                        {data.histori
+                                            .sort(
+                                                (a: any, b: any) =>
+                                                    new Date(
+                                                        b.tanggal_update,
+                                                    ).getTime() -
+                                                    new Date(
+                                                        a.tanggal_update,
+                                                    ).getTime(),
+                                            )
+                                            .map((h: any, index: number) => (
+                                                <div
+                                                    key={h.id_histori}
+                                                    className="flex gap-3"
+                                                >
+                                                    <div className="flex flex-col items-center">
+                                                        <div className="h-3 w-3 rounded-full bg-primary" />
+                                                        {index <
+                                                            data.histori
+                                                                .length -
+                                                                1 && (
+                                                            <div className="h-full w-px bg-border" />
+                                                        )}
+                                                    </div>
+                                                    <div className="pb-3">
+                                                        <p className="text-sm font-medium">
+                                                            {h.status
+                                                                .charAt(0)
+                                                                .toUpperCase() +
+                                                                h.status.slice(
+                                                                    1,
+                                                                )}
+                                                        </p>
+                                                        {h.keterangan && (
+                                                            <p className="text-xs text-muted-foreground">
+                                                                {h.keterangan}
+                                                            </p>
+                                                        )}
+                                                        <p className="text-xs text-muted-foreground">
+                                                            {new Date(
+                                                                h.tanggal_update,
+                                                            ).toLocaleDateString(
+                                                                'id-ID',
+                                                                {
+                                                                    day: 'numeric',
+                                                                    month: 'short',
+                                                                    year: 'numeric',
+                                                                    hour: '2-digit',
+                                                                    minute: '2-digit',
+                                                                },
+                                                            )}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                    </div>
+                                ) : (
+                                    <p className="text-sm text-muted-foreground">
+                                        Riwayat kosong
+                                    </p>
+                                )}
+                            </CardContent>
+                        </Card>
+                        )}
             </div>
+            
         </div>
     );
 }

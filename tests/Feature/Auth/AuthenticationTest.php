@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use App\Models\users;
 use Illuminate\Support\Facades\RateLimiter;
 
 test('login screen can be rendered', function () {
@@ -10,7 +10,7 @@ test('login screen can be rendered', function () {
 });
 
 test('User can authenticate using the login screen', function () {
-    $user = User::factory()->create();
+    $user = users::factory()->create();
 
     $response = $this->post(route('login'), [
         'email' => $user->email,
@@ -26,7 +26,7 @@ test('User with two factor enabled are redirected to two factor challenge', func
 });
 
 test('User can not authenticate with invalid password', function () {
-    $user = User::factory()->create();
+    $user = users::factory()->create();
 
     $this->post(route('login'), [
         'email' => $user->email,
@@ -37,7 +37,7 @@ test('User can not authenticate with invalid password', function () {
 });
 
 test('User can logout', function () {
-    $user = User::factory()->create();
+    $user = users::factory()->create();
 
     $response = $this->actingAs($user)->post('/logout');
 
@@ -46,7 +46,7 @@ test('User can logout', function () {
 });
 
 test('User are rate limited', function () {
-    $user = User::factory()->create();
+    $user = users::factory()->create();
 
     RateLimiter::increment(md5('login'.implode('|', [$user->email, '127.0.0.1'])), amount: 5);
 

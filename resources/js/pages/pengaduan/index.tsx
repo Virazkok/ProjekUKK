@@ -159,7 +159,7 @@ export default function Index({
                                         <SelectValue placeholder="Semua Siswa" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="">
+                                        <SelectItem value="all">
                                             Semua Siswa
                                         </SelectItem>
                                         {users.map((u: any) => (
@@ -185,7 +185,7 @@ export default function Index({
                                         <SelectValue placeholder="Semua Kategori" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="">
+                                        <SelectItem value="all">
                                             Semua Kategori
                                         </SelectItem>
                                         {kategori.map((k: any) => (
@@ -279,6 +279,10 @@ export default function Index({
                                                     )}
                                                 </span>
                                             )}
+                                            <span className="flex items-center gap-1">
+                                                <Tag className="h-3 w-3" />
+                                                {p.user?.nis}
+                                            </span>
                                             <span className="flex items-center gap-1">
                                                 <Tag className="h-3 w-3" />
                                                 {p.kategori?.nama_kategori}

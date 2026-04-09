@@ -42,13 +42,13 @@ export default function Profile({
                     {({ processing, recentlySuccessful, errors }) => (
                         <>
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label htmlFor="nama">Name</Label>
 
                                 <Input
-                                    id="name"
+                                    id="nama"
                                     className="mt-1 block w-full"
-                                    defaultValue={auth.user.name}
-                                    name="name"
+                                    defaultValue={auth.user.nama}
+                                    name="nama"
                                     required
                                     autoComplete="name"
                                     placeholder="Full name"

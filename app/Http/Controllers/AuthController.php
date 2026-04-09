@@ -14,29 +14,33 @@ class AuthController extends Controller
     }
 
     public function login(Request $request)
-    {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
+{
+    $request->validate([
+        'login' => 'required', // bisa email / nama
+        'password' => 'required',
+    ]);
+
+    $login = $request->login;
+
+    // Deteksi apakah email atau nama
+    $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'nama';
+
+    if (!Auth::attempt([$field => $login, 'password' => $request->password], $request->remember)) {
+        return back()->withErrors([
+            'login' => 'Email/Nama atau password salah',
         ]);
-
-        if (! Auth::attempt($credentials, $request->remember)) {
-            return back()->withErrors([
-                'email' => 'Email atau password salah',
-            ]);
-        }
-
-        $request->session()->regenerate();
-
-        $user = Auth::user();
-
-        if ($user->role === 'siswa') {
-            return redirect()->intended('/pengaduan/create');
-        }
-
-        return redirect()->intended('/dashboard');
-
     }
+
+    $request->session()->regenerate();
+
+    $user = Auth::user();
+
+    if ($user->role === 'siswa') {
+        return redirect()->intended('/pengaduan/create');
+    }
+
+    return redirect()->intended('/dashboard');
+}
 
     public function logout(Request $request)
     {

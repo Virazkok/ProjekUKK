@@ -11,15 +11,15 @@ return [
         'admin' => 'sidebar',
     ],
 
-    'pengaduan/create' => 'header',
+    'pengaduan/create' => 'sidebar',
 
-    'pengaduan/show' => 'header',
+    'pengaduan/show' => 'sidebar',
 
-    'settings/profile' => 'header',
+    'settings/profile' => 'sidebar',
 
-    'settings/security' => 'header',
+    'settings/security' => 'sidebar',
 
-    'settings/appearance' => 'header',
+    'settings/appearance' => 'sidebar',
 
     'default' => 'sidebar',
 ];

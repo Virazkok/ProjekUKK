@@ -13,18 +13,10 @@ class KategoriSeeder extends Seeder
     public function run(): void
     {
         Kategori::create([
-            'nama_kategori' => 'Kebersihan',
-            'deskripsi' => 'Masalah terkait kebersihan lingkungan',
+            'nama_kategori' => 'Fasilitas Komputer',
+            'deskripsi' => 'Masalah terkait fasilitas komputer',
         ]);
 
-        Kategori::create([
-            'nama_kategori' => 'Keamanan',
-            'deskripsi' => 'Masalah terkait keamanan lingkungan',
-        ]);
-
-        Kategori::create([
-            'nama_kategori' => 'Fasilitas Umum',
-            'deskripsi' => 'Masalah terkait fasilitas umum seperti jalan, lampu jalan, dll',
-        ]);
+       
     }
 }

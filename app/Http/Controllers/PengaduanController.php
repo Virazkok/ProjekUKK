@@ -67,7 +67,9 @@ class PengaduanController extends Controller
         'id_kategori' => 'required',
         'judul' => 'required',
         'deskripsi' => 'required',
-        'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
+        'foto' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        'nis' => 'required|int|',
+        'lokasi' => 'required|string|max:100',
     ]);
 
     // HANDLE UPLOAD FOTO
@@ -83,6 +85,8 @@ class PengaduanController extends Controller
         'deskripsi' => $data['deskripsi'],
         'tanggal_pengaduan' => now(),
         'status' => 'menunggu',
+        'nis' => $data['nis'],
+        'lokasi' => $data['lokasi'],
         'foto' => $pathFoto
     ]);
 
@@ -97,7 +101,7 @@ class PengaduanController extends Controller
 
     public function show($id)
     {
-        $data = Pengaduan::with(['kategori', 'feedback', 'histori'])
+        $data = Pengaduan::with(['kategori', 'feedback', 'histori', 'user'])
             ->findOrFail($id);
 
         return Inertia::render('pengaduan/show', [

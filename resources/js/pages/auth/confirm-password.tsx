@@ -9,12 +9,17 @@ import { store } from '@/routes/password/confirm';
 export default function ConfirmPassword() {
     return (
         <>
-            <Head title="Confirm password" />
+        <div className='flex justify-center mt-25'>
+            
 
             <Form {...store.form()} resetOnSuccess={['password']}>
                 {({ processing, errors }) => (
-                    <div className="space-y-6">
+                    
+                    <div className="space-y-7 w-125">
                         <div className="grid gap-2">
+                            <div className='flex justify-center mb-5'>
+                            <h1 className='justify-center text-2xl'>Confirm Your Password</h1>
+                            </div>
                             <Label htmlFor="password">Password</Label>
                             <PasswordInput
                                 id="password"
@@ -40,12 +45,13 @@ export default function ConfirmPassword() {
                     </div>
                 )}
             </Form>
+        </div>
         </>
     );
 }
 
-ConfirmPassword.layout = {
-    title: 'Confirm your password',
-    description:
-        'This is a secure area of the application. Please confirm your password before continuing.',
-};
+// ConfirmPassword.layout = {
+//     title: 'Confirm your password',
+//     description:
+//         'This is a secure area of the application. Please confirm your password before continuing.',
+// };

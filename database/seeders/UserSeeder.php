@@ -14,30 +14,24 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         // ADMIN
-        Users::create([
-            'nama' => 'Admin Utama',
-            'email' => 'admin@gmail.com',
-            'password' => Hash::make('12345678'),
-            'role' => 'admin',
-            'kelas' => null,
-        ]);
+       
 
         // SISWA 1
         Users::create([
-            'nama' => 'Budi Santoso',
-            'email' => 'siswa1@gmail.com',
+            'nama' => 'Eja DU',
+            'email' => 'eja1@gmail.com',
             'password' => Hash::make('12345678'),
             'role' => 'siswa',
-            'kelas' => 'XI RPL 1',
+            'kelas' => 'XI TKJ 1',
         ]);
 
         // SISWA 2
         Users::create([
-            'nama' => 'Siti Aminah',
-            'email' => 'siswa2@gmail.com',
+            'nama' => 'Eja Cibiru',
+            'email' => 'eja2@gmail.com',
             'password' => Hash::make('12345678'),
             'role' => 'siswa',
-            'kelas' => 'XI RPL 2',
+            'kelas' => 'UPI Semester 1',
         ]);
     }
 }

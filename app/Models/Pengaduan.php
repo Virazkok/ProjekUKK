@@ -13,7 +13,7 @@ class Pengaduan extends Model
     protected $fillable = [
         'id_user', 'id_kategori', 'judul',
         'deskripsi', 'tanggal_pengaduan',
-        'status', 'foto',
+        'status', 'foto', 'nis', 'lokasi'
     ];
 
     public function user()
